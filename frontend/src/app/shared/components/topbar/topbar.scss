@@ -1,0 +1,221 @@
+:host {
+  display: block;
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+}
+
+.topbar {
+  width: 100%;
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 30px;
+  background: #ffffff;
+  box-sizing: border-box;
+  border-bottom: 1px solid #e9edf3;
+}
+
+.page-heading h1 {
+  margin: 0;
+  color: #172b22;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.page-heading p {
+  margin: 6px 0 0;
+  color: #89958e;
+  font-size: 12px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+}
+
+.profile-wrapper {
+  position: relative;
+}
+
+.profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.profile-trigger:hover {
+  background: #f5f8f5;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e8f5e9;
+  color: #006401;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.profile-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.profile-name {
+  color: #25352c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.profile-role {
+  color: #89958e;
+  font-size: 10px;
+}
+
+.dropdown-arrow {
+  margin-left: 5px;
+  color: #78867e;
+  font-size: 17px;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 270px;
+  padding: 14px;
+  border: 1px solid #e9edf3;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 12px 35px rgba(25, 45, 32, 0.12);
+  animation: dropdown-enter 0.18s ease;
+}
+
+.dropdown-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 2px 12px;
+}
+
+.dropdown-avatar {
+  width: 42px;
+  height: 42px;
+}
+
+.dropdown-user strong {
+  display: block;
+  color: #25352c;
+  font-size: 12px;
+}
+
+.dropdown-user span {
+  display: block;
+  margin-top: 5px;
+  color: #89958e;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: #edf0ed;
+  margin: 8px 0;
+}
+
+.dropdown-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 5px 2px;
+}
+
+.info-label {
+  color: #9aa59f;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1px;
+}
+
+.dropdown-info strong {
+  color: #34453a;
+  font-size: 11px;
+}
+
+.logout-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 9px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #d04444;
+  font-size: 12px;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.logout-button:hover {
+  background: #fff1f1;
+}
+
+.logout-button span:first-child {
+  font-size: 17px;
+}
+
+@keyframes dropdown-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 14px 16px;
+  }
+
+  .page-heading h1 {
+    font-size: 16px;
+  }
+
+  .page-heading p {
+    font-size: 10px;
+  }
+
+  .profile-summary,
+  .dropdown-arrow {
+    display: none;
+  }
+
+  .profile-trigger {
+    padding: 4px;
+  }
+}

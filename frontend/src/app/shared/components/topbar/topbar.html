@@ -1,0 +1,74 @@
+<header class="topbar">
+
+  <div class="page-heading">
+    <h1>University Overview</h1>
+    <p>Welcome back! Here's what's happening today.</p>
+  </div>
+
+  <div class="topbar-actions">
+
+    <div class="profile-wrapper">
+
+      <button
+        type="button"
+        class="profile-trigger"
+        (click)="toggleProfile()">
+
+        <div class="avatar">
+          {{ userInitials }}
+        </div>
+
+        <div class="profile-summary">
+          <span class="profile-name">{{ fullName }}</span>
+          <span class="profile-role">
+            {{ currentUser?.role || 'Loading...' }}
+          </span>
+        </div>
+
+        <span class="dropdown-arrow">
+          {{ isProfileOpen ? '⌃' : '⌄' }}
+        </span>
+
+      </button>
+
+      @if (isProfileOpen) {
+        <div class="profile-dropdown">
+
+          <div class="dropdown-user">
+            <div class="avatar dropdown-avatar">
+              {{ userInitials }}
+            </div>
+
+            <div>
+              <strong>{{ fullName }}</strong>
+              <span>{{ currentUser?.email }}</span>
+            </div>
+          </div>
+
+          <div class="dropdown-divider"></div>
+
+          <div class="dropdown-info">
+            <span class="info-label">ACCOUNT ROLE</span>
+            <strong>{{ currentUser?.role }}</strong>
+          </div>
+
+          <div class="dropdown-divider"></div>
+
+          <button
+            type="button"
+            class="logout-button"
+            (click)="onLogout()">
+
+            <span>↪</span>
+            <span>Sign out</span>
+
+          </button>
+
+        </div>
+      }
+
+    </div>
+
+  </div>
+
+</header>

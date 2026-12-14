@@ -1,0 +1,44 @@
+<aside class="sidebar">
+
+  <div class="brand">
+    <div class="brand-logo">U</div>
+
+    <div class="brand-info">
+      <h2>UniSphere</h2>
+      <span>UNIVERSITY MANAGEMENT</span>
+    </div>
+  </div>
+
+  <div class="navigation-label">WORKSPACE</div>
+
+  <nav class="navigation">
+
+    @for (item of visibleMenuItems; track item.route) {
+      <a
+        class="nav-item"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">
+
+        <span class="nav-icon">{{ item.icon }}</span>
+        <span class="nav-label">{{ item.label }}</span>
+
+        @if (item.route === '/dashboard') {
+          <span class="active-indicator"></span>
+        }
+
+      </a>
+    }
+
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="system-status">
+      <span class="status-dot"></span>
+      <span>System Operational</span>
+    </div>
+
+    <div class="version">UniSphere v1.0.0</div>
+  </div>
+
+</aside>
