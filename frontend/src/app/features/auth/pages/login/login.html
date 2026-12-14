@@ -1,0 +1,122 @@
+<div class="login-page">
+
+  <div class="login-container">
+
+    <section class="brand-section">
+
+      <div class="brand-logo">
+        <span class="logo-mark">U</span>
+        <span>UniSphere</span>
+      </div>
+
+      <div class="brand-content">
+        <span class="eyebrow">UNIVERSITY MANAGEMENT PLATFORM</span>
+
+        <h1>
+          One platform.<br>
+          <span>Every possibility.</span>
+        </h1>
+
+        <p>
+          Manage your university operations, academic activities
+          and student experience through one intelligent platform.
+        </p>
+      </div>
+
+      <div class="brand-footer">
+        © 2026 UniSphere. All rights reserved.
+      </div>
+
+    </section>
+
+    <section class="form-section">
+
+      <div class="form-wrapper">
+
+        <div class="mobile-logo">
+          <span class="logo-mark">U</span>
+          <span>UniSphere</span>
+        </div>
+
+        <span class="welcome-label">WELCOME BACK</span>
+
+        <h2>Sign in to your account</h2>
+
+        <p class="subtitle">
+          Enter your credentials to access your workspace.
+        </p>
+
+        @if (errorMessage) {
+          <div class="error-message">
+            {{ errorMessage }}
+          </div>
+        }
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+          <div class="form-group">
+            <label for="email">Email address</label>
+
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="name@university.edu"
+              autocomplete="username"
+            >
+
+            @if (
+              loginForm.controls.email.touched &&
+              loginForm.controls.email.invalid
+              ) {
+              <small class="field-error">
+                Please enter a valid email address.
+              </small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+
+            <input
+              id="password"
+              type="password"
+              formControlName="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            >
+
+            @if (
+              loginForm.controls.password.touched &&
+              loginForm.controls.password.invalid
+              ) {
+              <small class="field-error">
+                Password must contain at least 8 characters.
+              </small>
+            }
+          </div>
+
+          <button
+            type="submit"
+            [disabled]="isLoading"
+          >
+            @if (isLoading) {
+              Signing in...
+            } @else {
+              Sign in to UniSphere →
+            }
+          </button>
+
+        </form>
+
+        <p class="security-note">
+          Secure access for authorized university users.
+        </p>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</div>
