@@ -13,3 +13,11 @@ export interface LoginResponse {
   tokenType: string;
   expiresIn: number;
 }
+
+export interface CurrentUser {
+  userId: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  role: string;
+}

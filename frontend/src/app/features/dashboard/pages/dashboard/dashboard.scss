@@ -1,0 +1,89 @@
+.dashboard-container {
+  min-height: 100vh;
+  background: #f5f7fb;
+  color: #1e293b;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 5%;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+
+  h1 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 5px 0 0;
+    color: #64748b;
+  }
+}
+
+.logout-button{
+  padding: 10px 22px;
+  border: none;
+  border-radius: 8px;
+  background: #dc2626;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover{
+    background: #b91c1c;
+  }
+}
+
+.dashboard-container{
+  padding: 40px 5%;
+}
+
+.welcome-section{
+  margin-bottom: 30px;
+
+  h2{
+    font-size: 28px;
+  }
+
+  p {
+    color: #64748b;
+  }
+}
+
+.profile-card {
+  max-width: 600px;
+  padding: 28px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+
+  h3 {
+    margin-top: 0;
+    margin-bottom: 25px;
+  }
+}
+
+.profile-item{
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid #f1f5f9;
+
+  span {
+    color: #64748b;
+  }
+
+  strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+}
+
+.error-message{
+  color: #dc2626;
+}

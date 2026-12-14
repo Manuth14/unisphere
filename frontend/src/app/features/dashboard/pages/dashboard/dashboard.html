@@ -1,4 +1,43 @@
-<div style="padding: 50px; font-family: Arial, sans-serif;">
-  <h1>Welcome to UniSphere</h1>
-  <p>You have successfully logged in.</p>
+<div class="dashboard-container">
+
+  <main class="dashboard-content">
+
+    @if (isLoading) {
+      <p>Loading your profile...</p>
+    } @else if (errorMessage) {
+      <p class="error-message">{{ errorMessage }}</p>
+    } @else if (currentUser; as user) {
+
+      <section class="welcome-section">
+        <h2>Welcome, {{ user.firstName }} {{ user.lastName }}!</h2>
+        <p>Welcome to your UniSphere dashboard.</p>
+      </section>
+
+      <section class="profile-card">
+        <h3>My Profile</h3>
+
+        <div class="profile-item">
+          <span>Full Name</span>
+          <strong>{{ user.firstName }} {{ user.lastName }}</strong>
+        </div>
+
+        <div class="profile-item">
+          <span>Email</span>
+          <strong>{{ user.email }}</strong>
+        </div>
+
+        <div class="profile-item">
+          <span>Role</span>
+          <strong>{{ user.role }}</strong>
+        </div>
+
+        <div class="profile-item">
+          <span>User ID</span>
+          <strong>{{ user.userId }}</strong>
+        </div>
+      </section>
+
+    }
+
+  </main>
 </div>

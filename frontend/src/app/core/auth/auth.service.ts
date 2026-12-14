@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 
-import { LoginRequest, LoginResponse } from '../models/auth.model';
+import {CurrentUser, LoginRequest, LoginResponse} from '../models/auth.model';
 
 @Injectable({
   providedIn: 'root'
@@ -36,6 +36,10 @@ export class AuthService {
 
   isAuthenticated(): boolean {
     return !!this.getToken();
+  }
+
+  getCurrentUser(): Observable<CurrentUser> {
+    return this.http.get<CurrentUser>(`${this.apiUrl}/me`);
   }
 
   logout(): void {
